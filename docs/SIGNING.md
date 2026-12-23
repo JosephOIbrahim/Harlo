@@ -82,7 +82,7 @@ bundling:
 
 ```sh
 python3.12 -m venv .venv-bundle
-.venv-bundle/bin/pip install maturin py2app click jsonschema numpy mcp pyyaml pydantic
+.venv-bundle/bin/pip install maturin py2app click jsonschema numpy "mcp<2" pyyaml pydantic
 PYTHON=.venv-bundle/bin/python make build-macos
 ```
 
