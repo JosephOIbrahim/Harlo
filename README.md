@@ -5,7 +5,7 @@
   </picture>
 </p>
 
-# A coach that knows how you're really doing.
+# Memory and coaching for Claude, kept on your computer.
 
 Harlo remembers how you work, reads your Apple Watch if you let it, and helps Claude ease off when you're running low.
 
@@ -13,7 +13,7 @@ Harlo remembers how you work, reads your Apple Watch if you let it, and helps Cl
 
 <a href="#01-install"><img src="assets/readme/set-up-harlo.svg" alt="Set up Harlo" height="64"></a>
 
-<sub>v0.2.0 · Needs Python 3.12, Rust, Git LFS, and Claude Desktop or Claude Code.<br>The Apple Watch link also needs a Mac and an iPhone.</sub>
+<sub>v0.2.0 · Needs Python 3.12 or newer, Rust, Git LFS, and Claude Desktop or Claude Code.<br>The Apple Watch link also needs a Mac and an iPhone.</sub>
 
 <br>
 
@@ -79,7 +79,17 @@ Add this to `claude_desktop_config.json`, with your own path, then restart Claud
 }
 ```
 
-**[Windows paths, Claude Code and semantic search](INSTALL.md)**
+**For Claude Code,** run this with your own path:
+
+```bash
+claude mcp add --scope user harlo -- "/path/to/Harlo/.venv312/bin/harlo"
+```
+
+On Windows, the path ends in `.venv312\Scripts\harlo.exe`.
+
+<br>
+
+**[Semantic search and longer steps](INSTALL.md)**
 
 <img src="assets/readme/section-2.svg" alt="Section 2 of 5" width="100%" height="80">
 
@@ -107,6 +117,7 @@ flowchart TD
 | **`coach`** | Read your energy, momentum and burnout |
 | **`recall`** | Find something you worked on before |
 | **`store`** | Remember something new |
+| **`query_past_experience`** | Find something you stored recently, before `recall` can see it |
 | **`patterns`** | Spot habits over time |
 | **`status`** | Show how the session is going |
 
@@ -122,7 +133,7 @@ The data goes from your Watch to your iPhone, then to your Mac over your home ne
 
 <br>
 
-**1.** Build the iPhone app in Xcode and install it on your phone. **[Follow the steps](ios/HarloPulse/README.md)**
+**1.** Build the iPhone app in Xcode and install it on your phone. Choose your own team under Signing first. **[Follow the steps](ios/HarloPulse/README.md)**
 
 **2.** On the Mac, get a six-word pairing code:
 
@@ -142,13 +153,13 @@ python -m harlo.cli.main pulse listen
 
 ## 04 Privacy
 
-**Your memories, health readings and history stay on your devices.** Harlo has no cloud service.
+**Your memories, health readings and history are stored only on your devices.** Harlo has no cloud service. What Claude reads is sent to Claude.
 
 <br>
 
 | Good to know | Details |
 |:---|:---|
-| **Claude sees what it asks for** | When Claude recalls a memory, that text goes to Claude like the rest of your chat |
+| **Claude sees your memories** | `recall` sends the ones it finds. `coach` sends your five newest, along with your state |
 | **Raw health readings aren't saved** | Your Mac keeps only the result, such as "running low" |
 | **You can unpair** | Run `python -m harlo.cli.main pulse unpair` |
 

@@ -469,7 +469,7 @@ flowchart TB
 Phase 5A wraps the v6.1-MOTOR brain in a shippable macOS surface and
 the operator tools to keep it healthy:
 
-> The `harlo` command starts the MCP server. Run the tools below as `python -m harlo.cli.main intake`, `python -m harlo.cli.main doctor` and so on.
+> The `harlo` command starts the MCP server. Run the tools below as `python -m harlo.cli.main intake start`, `python -m harlo.cli.main doctor` and so on.
 
 - **`harlo intake`** — calibrated questionnaire that emits three
   `INTAKE_CALIBRATED` Merkle layers (raw answers, derived multipliers,
