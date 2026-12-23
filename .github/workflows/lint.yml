@@ -38,7 +38,7 @@ jobs:
           # (mock_cogexec DAG) — without it the biometric_prior engine-seed
           # tests can't run. Kept out of the "ML extras" (torch/onnx/xgboost).
           python -m pip install \
-            click jsonschema numpy pyyaml pydantic mcp networkx \
+            click jsonschema numpy pyyaml pydantic "mcp<2" networkx \
             pytest pytest-timeout
 
       - name: Build Rust hot path

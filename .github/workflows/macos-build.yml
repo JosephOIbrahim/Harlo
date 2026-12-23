@@ -86,7 +86,7 @@ jobs:
           # Match runtime deps from pyproject.toml.
           # networkx: hard runtime dep of harlo.engine (mock_cogexec DAG),
           # which ships in the bundle since D56 promoted src/ into the package.
-          python -m pip install click jsonschema numpy mcp pyyaml pydantic networkx
+          python -m pip install click jsonschema numpy "mcp<2" pyyaml pydantic networkx
 
       - name: Build Rust hot path (universal2)
         # Non-editable install (no -e) on purpose: py2app's modulegraph
